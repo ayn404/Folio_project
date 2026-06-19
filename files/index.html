@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Folio — Essays on how we build, think, and live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ---- page-specific: home ---- */
+  .hero {
+    padding: 64px 0 56px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+    display: block;
+  }
+  .hero h1 {
+    font-size: 46px;
+    line-height: 1.12;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero p.lede {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 28px;
+  }
+  .hero-art {
+    aspect-ratio: 4/3;
+    border-radius: 6px;
+    background: linear-gradient(155deg, #1f6f5c 0%, #143f34 55%, #0c2620 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 26px);
+  }
+  .hero-art .quote-mark {
+    position: absolute;
+    bottom: 24px;
+    left: 28px;
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    color: rgba(255,255,255,0.92);
+    font-size: 17px;
+    max-width: 78%;
+    line-height: 1.5;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 72px 0 28px;
+  }
+  .section-head h2 {
+    font-size: 24px;
+  }
+  .section-head a {
+    font-size: 14.5px;
+    color: var(--accent);
+    border-bottom: 1px solid transparent;
+  }
+  .section-head a:hover { border-color: var(--accent); }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    padding-bottom: 16px;
+  }
+
+  .story-card .tag { margin-bottom: 14px; }
+  .story-card h3 {
+    font-size: 21px;
+    line-height: 1.32;
+    margin-bottom: 10px;
+  }
+  .story-card h3 a:hover { color: var(--accent); }
+  .story-card p.excerpt {
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin: 0 0 16px;
+  }
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .byline .who { font-size: 13.5px; }
+  .byline .who .name { color: var(--ink); font-weight: 500; display: block; }
+  .byline .who .when { color: var(--ink-faint); }
+
+  .divider-rows {
+    border-top: 1px solid var(--line);
+  }
+  .row-story {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 28px;
+    align-items: center;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .row-story h3 { font-size: 19px; margin-bottom: 8px; line-height: 1.3; }
+  .row-story h3 a:hover { color: var(--accent); }
+  .row-story p.excerpt { color: var(--ink-soft); font-size: 14.5px; margin: 0 0 12px; max-width: 560px; }
+  .row-thumb {
+    width: 120px;
+    height: 88px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+
+  .signup-band {
+    margin: 88px 0 0;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 48px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .signup-band h2 { font-size: 26px; margin-bottom: 8px; }
+  .signup-band p { color: var(--ink-soft); margin: 0; font-size: 15px; }
+  .signup-form { display: flex; gap: 10px; flex-shrink: 0; }
+  .signup-form input {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    padding: 11px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--line);
+    width: 240px;
+    background: #fff;
+  }
+  .signup-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 36px; }
+    .story-grid { grid-template-columns: 1fr; gap: 36px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .signup-band { flex-direction: column; align-items: flex-start; }
+    .signup-form { width: 100%; }
+    .signup-form input { width: 100%; }
+    .row-thumb { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">Folio<span class="dot">.</span></a>
+    <nav class="main-nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="article.html">Essays</a>
+      <a href="#">About</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#" class="ghost-link">Sign in</a>
+      <a href="#" class="btn btn-solid">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow">A publication about attention &amp; craft</span>
+        <h1>Essays on how we build,<br><em>think</em>, and live.</h1>
+        <p class="lede">Folio is a small, slow magazine for people who'd rather read one good paragraph than ten quick takes. New essays most weeks.</p>
+        <a href="article.html" class="btn btn-solid">Read the latest essay</a>
+      </div>
+      <div class="hero-art">
+        <p class="quote-mark">"Walking rearranges a problem the way a long drawer rearranges what's inside it — nothing is added, but everything is easier to find."</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="section-head">
+      <h2>Latest stories</h2>
+      <a href="blog.html">View all →</a>
+    </div>
+
+    <div class="story-grid">
+      <article class="story-card">
+        <span class="tag">Craft</span>
+        <h3><a href="article.html">Walking as a Form of Thinking</a></h3>
+        <p class="excerpt">Why the best ideas tend to arrive sideways, somewhere between the front door and the end of the block.</p>
+        <div class="byline">
+          <div class="avatar">M</div>
+          <div class="who"><span class="name">Mira Okafor</span><span class="when">Jun 12 · 6 min read</span></div>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <span class="tag">Writing</span>
+        <h3><a href="blog.html">The Architecture of a Good Sentence</a></h3>
+        <p class="excerpt">A sentence is a small building. It needs a foundation, load-bearing walls, and exactly one door.</p>
+        <div class="byline">
+          <div class="avatar">D</div>
+          <div class="who"><span class="name">Daniel Ferris</span><span class="when">Jun 9 · 8 min read</span></div>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <span class="tag">Attention</span>
+        <h3><a href="blog.html">The Quiet Cost of Notifications</a></h3>
+        <p class="excerpt">Every ping is small. The arithmetic of a thousand small pings is not.</p>
+        <div class="byline">
+          <div class="avatar">P</div>
+          <div class="who"><span class="name">Priya Nair</span><span class="when">Jun 4 · 5 min read</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap divider-rows">
+    <div class="section-head" style="margin-top:24px;">
+      <h2>From the archive</h2>
+      <a href="blog.html">Browse the blog →</a>
+    </div>
+
+    <div class="row-story">
+      <div>
+        <span class="tag" style="margin-bottom:10px;">Place</span>
+        <h3><a href="blog.html">What Maps Leave Out</a></h3>
+        <p class="excerpt">Cartography is an act of confident omission. A look at the blank spaces every map quietly agrees to keep.</p>
+        <div class="meta-row"><span>Theo Brandt</span><span class="dot-sep">May 28 · 7 min read</span></div>
+      </div>
+      <div class="row-thumb" style="background:linear-gradient(135deg,#dfe9e5,#b9cdc4);"></div>
+    </div>
+
+    <div class="row-story">
+      <div>
+        <span class="tag" style="margin-bottom:10px;">Home</span>
+        <h3><a href="blog.html">Notes from a Small Kitchen</a></h3>
+        <p class="excerpt">On cooking for one, the discipline of small batches, and why a tidy counter is its own kind of essay.</p>
+        <div class="meta-row"><span>Mira Okafor</span><span class="dot-sep">May 21 · 4 min read</span></div>
+      </div>
+      <div class="row-thumb" style="background:linear-gradient(135deg,#f1e7da,#dcc7a6);"></div>
+    </div>
+
+    <div class="row-story" style="border-bottom:none;">
+      <div>
+        <span class="tag" style="margin-bottom:10px;">Practice</span>
+        <h3><a href="blog.html">On Keeping a Commonplace Book</a></h3>
+        <p class="excerpt">A centuries-old habit of copying down what strikes you, and why it still beats a folder of browser tabs.</p>
+        <div class="meta-row"><span>Daniel Ferris</span><span class="dot-sep">May 14 · 6 min read</span></div>
+      </div>
+      <div class="row-thumb" style="background:linear-gradient(135deg,#e6e2f1,#c5bce0);"></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="signup-band">
+      <div>
+        <h2>One essay, every Sunday.</h2>
+        <p>No noise, no archive dump — just the week's best piece, straight to your inbox.</p>
+      </div>
+      <form class="signup-form" onsubmit="return false;">
+        <input type="email" placeholder="you@email.com" aria-label="Email address" required>
+        <button type="submit" class="btn btn-solid">Subscribe</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">Folio<span class="dot">.</span></a>
+      <p>A small, slow magazine for people who'd rather read one good paragraph than ten quick takes.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Read</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="article.html">Latest essay</a></li>
+        <li><a href="#">Archive</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Folio</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Write for us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Folio. All rights reserved.</span>
+    <div class="legal-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

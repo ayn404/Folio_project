@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walking as a Form of Thinking — Folio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ---- page-specific: article ---- */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin: 32px 0 0;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  .article-head {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 28px 0 36px;
+    text-align: left;
+  }
+  .article-head h1 {
+    font-size: 44px;
+    line-height: 1.18;
+    margin: 16px 0 18px;
+  }
+  .article-head p.subtitle {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink-soft);
+    margin: 0 0 28px;
+  }
+  .author-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .author-row .who .name { font-weight: 500; font-size: 15px; }
+  .author-row .who .when { color: var(--ink-faint); font-size: 13.5px; }
+
+  .cover {
+    max-width: var(--measure);
+    margin: 0 auto;
+    aspect-ratio: 16/8;
+    border-radius: 6px;
+    background: linear-gradient(150deg, #2a8a72 0%, #154c3f 60%, #0c2620 100%);
+    margin-top: 8px;
+  }
+
+  .article-body {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 48px 0 8px;
+    font-size: 19px;
+    line-height: 1.75;
+    color: #2b2b2b;
+  }
+  .article-body p { margin: 0 0 28px; }
+
+  .article-body p.lead::first-letter {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 72px;
+    line-height: 0.78;
+    float: left;
+    padding: 6px 10px 0 0;
+  }
+
+  .article-body h2 {
+    font-size: 28px;
+    margin: 48px 0 22px;
+    line-height: 1.3;
+  }
+
+  .pull-quote {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 27px;
+    line-height: 1.45;
+    color: var(--ink);
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 26px;
+    margin: 44px 0;
+  }
+
+  .article-foot {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 8px 0 0;
+  }
+
+  .tag-row { display: flex; gap: 10px; padding: 28px 0 44px; border-bottom: 1px solid var(--line); }
+
+  .author-card {
+    display: flex;
+    gap: 20px;
+    padding: 44px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .author-card h3 { font-size: 18px; margin-bottom: 6px; }
+  .author-card p { color: var(--ink-soft); font-size: 15px; margin: 0; max-width: 540px; }
+
+  .related-wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    padding: 44px 0 16px;
+  }
+  .related-grid h3 { font-size: 18px; line-height: 1.32; margin: 12px 0 8px; }
+  .related-grid h3 a:hover { color: var(--accent); }
+  .related-thumb { width: 100%; aspect-ratio: 16/10; border-radius: 5px; }
+  .related-grid .meta-row { font-size: 13px; }
+
+  @media (max-width: 760px) {
+    .article-head h1 { font-size: 32px; }
+    .article-body { font-size: 17.5px; }
+    .article-body p.lead::first-letter { font-size: 54px; }
+    .related-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">Folio<span class="dot">.</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="article.html" class="active">Essays</a>
+      <a href="#">About</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#" class="ghost-link">Sign in</a>
+      <a href="#" class="btn btn-solid">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <a href="blog.html" class="back-link">← Back to all stories</a>
+
+  <article>
+    <header class="article-head">
+      <span class="tag">Craft</span>
+      <h1>Walking as a Form of Thinking</h1>
+      <p class="subtitle">Why the best ideas tend to arrive sideways, somewhere between the front door and the end of the block.</p>
+      <div class="author-row">
+        <div class="avatar lg">M</div>
+        <div class="who">
+          <span class="name">Mira Okafor</span><br>
+          <span class="when">Jun 12, 2026 · 6 min read</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="cover"></div>
+
+    <div class="article-body">
+      <p class="lead">There is a particular kind of stuck that only happens at a desk. The cursor blinks, the page stays the same, and the more you stare at the problem the more it seems to stare back, unmoved. The advice every writer eventually gives themselves is the same: get up, and go for a walk. It sounds like a cliché because it is one — and clichés, inconveniently, are usually true.</p>
+
+      <p>What's strange is how specific the effect is. A walk doesn't generate ideas the way a brainstorm does, with quantity as the goal and quality sorted out later. It does something closer to rearranging furniture in a room you already know. Nothing new is added. The problem is the same size it was when you left the house. But somehow, by the time you're back, there's more space to see it in.</p>
+
+      <h2>The body keeps a different schedule</h2>
+
+      <p>Sitting still asks your attention to behave like a spotlight: pointed, narrow, and easily exhausted. Walking asks something more like ambient light. Your feet take over the boring, repetitive work of moving you forward, and the part of your mind that was White-knuckling the problem gets handed back some slack. It's not relaxation exactly — it's more like the difference between holding a thought and letting a thought float near you.</p>
+
+      <p>Researchers who study this tend to call it "divergent thinking," the kind that's good at generating loosely related options rather than narrowing toward one correct answer. Whatever the mechanism, almost anyone who works with their mind for a living has discovered, independently, the same trick. Writers pace. Mathematicians wander the halls. Composers leave the piano and come back an hour later as if someone else had been sitting there working the whole time.</p>
+
+      <div class="pull-quote">Walking rearranges a problem the way a long drawer rearranges what's inside it — nothing is added, but everything is easier to find.</div>
+
+      <p>None of this requires a destination. In fact, a destination tends to ruin it, because then the walk has a job, and a walk with a job is just a commute. The useful kind of walking is closer to wandering with permission: no particular place to be, no particular pace to keep, and crucially, no phone held up like a flashlight against boredom. Boredom, it turns out, is not the enemy of thinking. It might be the room thinking needs.</p>
+
+      <h2>A small, repeatable practice</h2>
+
+      <p>You don't need a forest or a coastline. The effect shows up just as reliably on a city block, around a parking lot, up and down the same hallway if that's all you have. What seems to matter is less the scenery and more the rhythm — a steady, low-effort motion that occupies the body just enough to free the mind from minding it.</p>
+
+      <p>So the next time a sentence won't resolve, or a decision keeps refusing to make itself, it might be worth trusting the cliché. Not as a reward for finishing the work, but as a tool for actually doing it. Stand up. Leave the desk where it is. The problem will still be there when you get back — but you, probably, will not be exactly the same person who left.</p>
+    </div>
+
+    <div class="article-foot">
+      <div class="tag-row">
+        <span class="tag">Craft</span>
+        <span class="tag">Attention</span>
+      </div>
+
+      <div class="author-card">
+        <div class="avatar lg">M</div>
+        <div>
+          <h3>Mira Okafor</h3>
+          <p>Mira writes about attention, habit, and the small rituals that make difficult work possible. She is a regular contributor to Folio and keeps a very long list of unfinished walks.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="related-wrap">
+    <div class="section-head" style="margin-bottom:0;">
+      <h2 style="font-size:22px;">More from Folio</h2>
+    </div>
+    <div class="related-grid">
+      <div>
+        <div class="related-thumb" style="background:linear-gradient(135deg,#e3ddf0,#b9a9da);"></div>
+        <span class="tag" style="margin-top:14px;">Writing</span>
+        <h3><a href="blog.html">The Architecture of a Good Sentence</a></h3>
+        <div class="meta-row">Daniel Ferris<span class="dot-sep">8 min read</span></div>
+      </div>
+      <div>
+        <div class="related-thumb" style="background:linear-gradient(135deg,#f3e2d6,#e0b48f);"></div>
+        <span class="tag" style="margin-top:14px;">Attention</span>
+        <h3><a href="blog.html">The Quiet Cost of Notifications</a></h3>
+        <div class="meta-row">Priya Nair<span class="dot-sep">5 min read</span></div>
+      </div>
+      <div>
+        <div class="related-thumb" style="background:linear-gradient(135deg,#e6e2f1,#c5bce0);"></div>
+        <span class="tag" style="margin-top:14px;">Practice</span>
+        <h3><a href="blog.html">On Keeping a Commonplace Book</a></h3>
+        <div class="meta-row">Daniel Ferris<span class="dot-sep">6 min read</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">Folio<span class="dot">.</span></a>
+      <p>A small, slow magazine for people who'd rather read one good paragraph than ten quick takes.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Read</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="article.html">Latest essay</a></li>
+        <li><a href="#">Archive</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Folio</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Write for us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Folio. All rights reserved.</span>
+    <div class="legal-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
